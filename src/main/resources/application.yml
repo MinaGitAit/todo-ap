@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    # Valeurs par défaut pour le dev local ; surchargées par des variables d'environnement
+    # (ConfigMap / Secret dans Kubernetes)
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/todo}
+    username: ${DB_USER:todo}
+    password: ${DB_PASSWORD:todo}
+  jpa:
+    hibernate:
+      ddl-auto: update   # simple pour un projet d'apprentissage (en prod : Flyway/Liquibase)
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,db   # prêt seulement si la base répond
