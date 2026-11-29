@@ -14,11 +14,11 @@ RUN mvn -q package -DskipTests
 FROM eclipse-temurin:27-jre
 WORKDIR /app
 
-RUN useradd --create-home --uid 1000 appuser
+RUN useradd --create-home --uid 10001 appuser
 
 COPY --from=build /build/target/todo-api.jar app.jar
 
-USER appuser
+USER 10001
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75", "-jar", "app.jar"]
